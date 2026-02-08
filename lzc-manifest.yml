@@ -1,0 +1,23 @@
+lzc-sdk-version: "0.1"
+name: RabbitMQ
+package: xyz.mxue.rabbitmq
+version: 0.0.1
+description: RabbitMQ 消息队列
+homepage: https://github.com/rabbitmq/rabbitmq-server
+author: rabbitmq
+application:
+  subdomain: rabbitmq
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://rabbitmq.xyz.mxue.rabbitmq.lzcapp:15672/
+  ingress:
+    - protocol: tcp
+      port: 5672
+      service: rabbitmq
+services:
+  rabbitmq:
+    image: registry.lazycat.cloud/mxuexxmy/library/rabbitmq:b4c17da1bd147f5e

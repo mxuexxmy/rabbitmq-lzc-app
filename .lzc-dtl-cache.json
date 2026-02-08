@@ -1,0 +1,37 @@
+{
+  "name": "RabbitMQ",
+  "package": "xyz.mxue.rabbitmq",
+  "description": "RabbitMQ 消息队列",
+  "homepage": "https://github.com/rabbitmq/rabbitmq-server",
+  "author": "rabbitmq",
+  "app_features": [],
+  "subdomain": "rabbitmq",
+  "version": "0.0.1",
+  "iconPath": "icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "rabbitmq_5672_5672": {
+      "use": true,
+      "type": "port",
+      "protocol": "tcp"
+    },
+    "rabbitmq_15672_15672": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_rabbitmq_4.0-management": {
+    "originalImage": "rabbitmq:4.0-management",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/rabbitmq:b4c17da1bd147f5e",
+    "timestamp": "2025-02-19T12:55:47.385Z"
+  },
+  "rabbitmq_volume_/var/lib/rabbitmq/_action": "emptyDir",
+  "rabbitmq_volume_/var/lib/rabbitmq/_location": "app_data",
+  "rabbitmq_volume_/var/log/rabbitmq_action": "emptyDir",
+  "rabbitmq_volume_/var/log/rabbitmq_location": "app_data"
+}
